@@ -46,9 +46,3 @@ Shiller prices are monthly *averages*: monthly σ is biased low by ≈√(2/3) (
 
 Worst historical start months for invest-first (vs payoff-first): 1935-10 (-50,642), 1935-12 (-49,713), 1936-01 (-48,530)
 Invest-first lost in 32.2% of windows; these windows overlap heavily (≈4 independent 20-year periods), so treat this as descriptive.
-
-## 5. Breakeven loan APR (P(invest-first wins) = 50%)
-Volatility-drag prediction r* ≈ μ − σ²/2 = 0.096 (long-run calibration; nominal, continuous)
-- GBM long-run: breakeven APR ≈ 0.095
-- History rolling: breakeven APR ≈ 0.108
-- Bootstrap: breakeven APR ≈ 0.101

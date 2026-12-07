@@ -70,3 +70,4 @@ def theoretical_moments(s0: float, mu: float, sigma: float, t: float) -> tuple[f
     mean = s0 * np.exp(mu * t)
     var = s0**2 * np.exp(2 * mu * t) * (np.exp(sigma**2 * t) - 1.0)
     return mean, var
+
