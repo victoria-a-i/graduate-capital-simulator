@@ -132,9 +132,10 @@ def main():
     # 5. breakeven APR ------------------------------------------------------------------
     rates = np.round(np.arange(0.04, 0.165, 0.01), 3)
 
-    # Working's (1960) annual bias-corrected parameters
-    mu_corr, sig_corr = 0.097, 0.156
-    r_star_corr = mu_corr - (sig_corr ** 2) / 2  # 0.084832 -> 8.48%
+    # Volatility-drag prediction from the SAME long-run calibration used to simulate the GBM curve.
+    # (a["mu"] is already bias-corrected via annual returns; r* = mu - sigma^2/2 = a["g"].)
+    mu_lr, sig_lr = cal["Long-run (1926–2023)"]
+    r_star = mu_lr - sig_lr**2 / 2
 
     curves = {}
     for label, maker in [("GBM long-run", "gbm"), ("History rolling", "hist"), ("Bootstrap", "boot")]:
@@ -150,15 +151,19 @@ def main():
                 wi, wp = backtest(scn, INVEST_FIRST, paths), backtest(scn, PAYOFF_FIRST, paths)
             ps.append(prob_a_beats_b(wi, wp))
         curves[label] = np.array(ps)
+    say("\n## 5. Breakeven loan APR (P(invest-first wins) = 50%)")
+    say(f"Volatility-drag prediction r* ≈ μ − σ²/2 = {r_star:.3f} (long-run calibration; nominal, continuous)")
+    for label, p in curves.items():
+        cross = np.interp(0.5, p[::-1], rates[::-1]) if p.min() < 0.5 < p.max() else float("nan")
+        say(f"- {label}: breakeven APR ≈ {cross:.3f}")
 
-# figures -------------------------------------------------------------------------
+    # figures -------------------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(8, 4.5))
     for label, p in curves.items():
         ax.plot(rates * 100, p, "o-", label=label, ms=4)
 
     ax.axhline(0.5, color="k", lw=0.8)
-# Draws vertical dashed line at 8.48%
-    ax.axvline(r_star_corr * 100, color="gray", ls="--", lw=1, label=f"μ − σ²/2 ({r_star_corr*100:.2f}%)")
+    ax.axvline(r_star * 100, color="gray", ls="--", lw=1, label=f"μ − σ²/2 ({r_star * 100:.2f}%)")
     ax.set(xlabel="Loan APR (%)", ylabel="P(invest-first beats payoff-first)",
            title="Breakeven loan rate: GBM vs actual S&P 500 history (20y horizon)")
     ax.legend(frameon=False)
