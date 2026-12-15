@@ -2,7 +2,7 @@
 
 GBM with S0 = 1.0, mu = 0.08, sigma = 0.16, T = 20 years; 10,000 shared Brownian paths, seed 2026.
 
-| steps | dt (years) | strong error E|S_exact - S_Euler| | ±SE | weak error (exact) | weak error (MC) |
+| steps | dt (years) | strong error E\|S_exact - S_Euler\| | ±SE | weak error (exact) | weak error (MC) |
 |---|---|---|---|---|---|
 | 20 | 1.0000 | 0.40218 | 0.00761 | 0.29208 | 0.31522 |
 | 40 | 0.5000 | 0.26367 | 0.00476 | 0.15201 | 0.18304 |
