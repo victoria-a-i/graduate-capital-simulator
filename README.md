@@ -73,7 +73,9 @@ $30k loan at 6.5%, $800/month budget, 20-year horizon, μ = 8%, σ = 16%, 20,000
 - [ ] Code + data submitted through this repo
 
 ## References 
-- Glasserman, P. (2003). *Monte Carlo Methods in Financial Engineering*. Springer.
-- Higham, D. J. (2001). An algorithmic introduction to numerical simulation of SDEs. *SIAM Review*, 43(3).
-- Merton, R. C. (1976). Option pricing when underlying stock returns are discontinuous. *J. Financial Economics*, 3.
-- Kloeden, P. E. & Platen, E. (1992). *Numerical Solution of Stochastic Differential Equations*. Springer.
+- Glasserman, P. (2003). Monte Carlo methods in financial engineering (Vol. 53). Springer Science & Business Media.
+- Higham, D. J. (2001). An algorithmic introduction to numerical simulation of stochastic differential equations. SIAM Review, 43(3), 525–546. https://doi.org/10.1137/S0036144500378302 
+- Kloeden, P. E., & Platen, E. (1992). Numerical solution of stochastic differential equations. Springer-Verlag.
+- Merton, R. C. (1976). Option pricing when underlying stock returns are discontinuous. Journal of Financial Economics, 3(1-2), 125–144. https://doi.org/10.1016/0304-405X(76)90022-2 
+- Shiller, R. J. (2015). Irrational Exuberance (3rd ed.). Princeton University Press. (Online S&P 500 monthly total return data retrieved from http://www.econ.yale.edu/~shiller/data.htm). 
+- Working, H. (1960). Note on the correlation of first differences of averages in a random chain. Econometrica, 28(4), 916–918. https://doi.org/10.2307/1907574 
