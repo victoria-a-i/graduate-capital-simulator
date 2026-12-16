@@ -9,7 +9,7 @@ What share **α** of the discretionary budget (*B* − minimum payment) should g
 instead of the stock market? How does the answer change with *r*, market drift μ, volatility σ, the time horizon,
 and the graduate's risk aversion?
 
-## Model (v0)
+## Model
 | Component | Implementation | File |
 |---|---|---|
 | Market | GBM from scratch, both the exact solution and Euler–Maruyama | `src/gradsim/gbm.py` |
@@ -32,26 +32,28 @@ python scripts/convergence_study.py # Euler vs. exact GBM: strong/weak convergen
 python scripts/block_sensitivity.py # bootstrap block-length check, writes results/block_sensitivity.md
 ```
 
-## First results (placeholder parameters, not calibrated)
+## Baseline results (placeholder parameters μ = 8%, σ = 16%; see `results/` for calibrated runs)
 $30k loan at 6.5%, $800/month budget, 20-year horizon, μ = 8%, σ = 16%, 20,000 paths:
 
 - Invest-first beats payoff-first on only **~51%** of paths, which is close to a coin flip.
 - `figures/breakeven_heatmap.png`: the 50% line follows **r ≈ μ − σ²/2** (the *median* growth rate), not r ≈ μ.
   Volatility drag is the key mathematical result to explain in the report.
-- `figures/alpha_sweep.png`: at these parameters, α shifts 20-year wealth by only about 1%. Next we need to find the
-  regimes where the choice *matters*: large debt relative to the budget, short horizons, and high risk aversion.
+- `figures/alpha_sweep.png`: at these parameters, α shifts 20-year wealth by only about 1%. Splits with α between 0.2 and 0.4
+  have the best 5th percentile, 5% CVaR and certainty equivalents (γ = 3, 8).
 
 ## Roadmap
 - [x] **Calibrate** μ, σ from S&P 500 total-return data (Shiller 1926–2023 + ^SP500TR 1988–2024). See `results/real_data_results.md`.
 - [x] **Verification study**: weak and strong error of Euler vs. the exact scheme; convergence plots. Measured strong order 0.55 (theory 0.5) and weak order 0.98 (theory 1). See `scripts/convergence_study.py`, `results/convergence_results.md`, `figures/convergence.png`.
-- [ ] **Scenario grid**: debt size, APR, budget, horizon, σ, risk aversion γ
-- [ ] **Extension 1**: Merton jump-diffusion (fat tails, crashes). Does the answer change?
+- [x] **Scenario sweeps**: prepayment share α (0–1), loan APR × market drift μ breakeven map, risk aversion γ ∈ {1, 3, 8}. See `scripts/run_baseline.py`.
 - [x] **Extension 2**: bootstrap historical returns as a non-parametric benchmark (`historical.py`). Block-length check (6, 12, 24, 36 months): invest-first wins 69–72% at 6.5% APR and the breakeven APR stays at 10.0–10.5%. See `scripts/block_sensitivity.py`, `results/block_sensitivity.md`.
-- [ ] **Extension 3**: employer 401(k) match; "match-first" strategy
-- [ ] **Extension 4 (stretch)**: income shocks / job loss; stochastic loan rates (Vasicek)
-- [ ] **Out of scope, to state in the report**: taxes, income-driven repayment, forgiveness programs (check current federal rules at studentaid.gov)
 
-## Team roles (draft, update on the progress slide)
+### Not implemented (future work, discussed in the report)
+- Merton (1976) jump-diffusion for fat tails and crashes
+- Employer 401(k) match and a "match-first" strategy
+- Income shocks / job loss; stochastic loan rates (Vasicek)
+- Out of scope: taxes, income-driven repayment, forgiveness programs
+
+## Team roles
 | Role | Owner | Scope |
 |---|---|---|
 | Model & math | Edward Kwong/ Theodore Rivera | Derivations, volatility drag, jump-diffusion spec, report §2 |
@@ -65,12 +67,14 @@ $30k loan at 6.5%, $800/month budget, 20-year horizon, μ = 8%, σ = 16%, 20,000
 - `pytest` must pass before merging. Add a test for every new model component.
 - Record AI assistance in `AI_LOG.md` (course requirement).
 
-## Deliverables (per the course kickoff)
-- [ ] 1-page proposal (title, members, summary, software), submitted on Brightspace
-- [ ] One progress slide (goal, plan, roles)
-- [ ] 5–10 min presentation (last class / final exam slot)
-- [ ] ~4-page report: abstract & objectives; techniques & tools; observations & conclusions; contributions; references
-- [ ] Code + data submitted through this repo
+## Repository contents
+- `src/gradsim/`: the simulation package (loan, GBM, strategies, engine, metrics, calibration, historical data)
+- `tests/`: 19 pytest unit tests
+- `scripts/`: experiments that regenerate every figure and table in the report
+- `data/`: Shiller and Yahoo ^SP500TR S&P 500 data, with provenance in `data/README.md`
+- `results/`: generated result tables (`real_data_results.md`, `convergence_results.md`, `block_sensitivity.md`)
+- `figures/`: generated figures used in the report and slides
+- `AI_LOG.md`: record of AI assistance (course requirement)
 
 ## References 
 - Glasserman, P. (2003). Monte Carlo methods in financial engineering (Vol. 53). Springer Science & Business Media.
